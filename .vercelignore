@@ -1,0 +1,8 @@
+# Never upload a local config with real URLs/keys: production reads PROVIDERS_CONFIG from env.
+providers.config.json
+tests/
+dev.py
+requirements-dev.txt
+.pytest_cache/
+**/__pycache__/
+node_modules/

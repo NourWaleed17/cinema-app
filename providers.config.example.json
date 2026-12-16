@@ -1,0 +1,70 @@
+{
+  "_comment": "EXAMPLE configuration (committed). Real endpoints never go in git. On Vercel, paste your real JSON into the PROVIDERS_CONFIG environment variable (or PROVIDERS_CONFIG_PRODUCTION / PROVIDERS_CONFIG_PREVIEW per environment). Locally, copy this file to providers.config.json (git- and vercel-ignored). Keys starting with _comment are ignored.",
+
+  "settings": {
+    "_comment": "corsOrigins [\"*\"] lets any local app call the API; list origins to restrict it. Cache values are per serverless instance.",
+    "appName": "Reelhouse",
+    "corsOrigins": ["*"],
+    "cacheTtlSeconds": 300,
+    "sourcesCacheTtlSeconds": 60,
+    "player": { "skipSeconds": 10, "language": "en" }
+  },
+
+  "providers": [
+    {
+      "_comment": "EXAMPLE provider: mock titles + a bundled test video. Set enabled to false once your own providers are configured.",
+      "name": "Sample Library",
+      "type": "sample",
+      "enabled": true,
+      "capabilities": ["catalog", "sources"],
+      "baseUrl": "",
+      "authHeader": { "name": "", "value": "" }
+    },
+
+    {
+      "_comment": "A JSON API you run that returns titles and sources in the shapes described in README.md. Fill in baseUrl and the auth header (sent server-side on API calls only). Endpoint paths are optional overrides; {query} {id} {season} {episode} are filled in for you.",
+      "name": "My Media API",
+      "type": "http",
+      "enabled": false,
+      "capabilities": ["catalog", "sources"],
+      "baseUrl": "",
+      "authHeader": { "name": "Authorization", "value": "" },
+      "timeoutMs": 8000,
+      "endpoints": {
+        "titles": "/titles",
+        "search": "/search?q={query}",
+        "title": "/titles/{id}",
+        "sources": "/titles/{id}/sources?season={season}&episode={episode}"
+      }
+    },
+
+    {
+      "_comment": "Stream servers from URL templates. Each entry is one server in the player's server list, in this order (the first is auto-selected). movieUrl is for films, episodeUrl for TV (or one url for both). Filled by the server: {baseUrl} {id} {type} {year} {season} {episode} {ids.<key>}. Filled by the player: {quality} {cc}. player is \"video\" (MP4/WebM/HLS) or \"iframe\" (embedded player page). The browser loads these URLs directly; nothing is proxied.",
+      "name": "My Servers",
+      "type": "template",
+      "enabled": false,
+      "capabilities": ["sources"],
+      "baseUrl": "",
+      "subs": [{ "lang": "en", "label": "English" }],
+      "sources": [
+        {
+          "name": "ProviderA",
+          "quality": "1080p",
+          "type": "dedicated",
+          "player": "video",
+          "qualities": ["1080p", "720p"],
+          "movieUrl": "{baseUrl}/movie/{id}?quality={quality}",
+          "episodeUrl": "{baseUrl}/tv/{id}/{season}/{episode}?quality={quality}"
+        },
+        {
+          "name": "ProviderB",
+          "quality": "720p",
+          "type": "external",
+          "player": "iframe",
+          "movieUrl": "",
+          "episodeUrl": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,13 @@
+# Your real provider config. Keep it out of git; on Vercel use the PROVIDERS_CONFIG env var.
+providers.config.json
+providers.config.*.local.json
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.vercel/
 node_modules/
 .DS_Store
-*.log
-providers.config.local.json
