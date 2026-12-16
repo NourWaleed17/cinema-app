@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample embedded player</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font: 13px system-ui, sans-serif; }
+  video { width: 100%; height: 100%; display: block; background: #000; }
+  .tag { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.6); padding: 4px 8px; border-radius: 4px; pointer-events: none; }
+</style>
+</head>
+<body>
+<!--
+  Example of an embedded (iframe) player. It plays on its own, and it also
+  speaks Reelhouse's optional postMessage protocol so the outer player's
+  controls, progress saving and resume work with it. A third-party embed that
+  does not speak the protocol is shown with its own controls instead.
+-->
+<span class="tag">Sample embedded player</span>
+<video controls playsinline preload="auto">
+  <source src="/sample-media/sample.webm" type="video/webm">
+  <source src="/sample-media/sample.mp4" type="video/mp4">
+</video>
+<script>
+  const CHANNEL = 'reelhouse-player';
+  const params = new URLSearchParams(location.search);
+  const video = document.querySelector('video');
+  const cc = params.get('cc');
+  if (cc) {
+    const track = document.createElement('track');
+    track.kind = 'subtitles';
+    track.srclang = cc;
+    track.src = `/sample-media/sample.${cc}.vtt`;
+    track.default = true;
+    video.appendChild(track);
+  }
+  const post = (event, extra = {}) =>
+    parent !== window && parent.postMessage({ channel: CHANNEL, event, currentTime: video.currentTime, duration: video.duration || 0, paused: video.paused, ...extra }, '*');
+  video.addEventListener('loadedmetadata', () => {
+    // When driven by Reelhouse, hide our own controls.
+    if (parent !== window) video.controls = false;
+    post('ready');
+  });
+  for (const e of ['timeupdate', 'play', 'pause', 'ended']) video.addEventListener(e, () => post(e));
+  video.addEventListener('error', () => post('error', { message: 'Sample embed could not load its video' }));
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.channel !== CHANNEL || !d.command) return;
+    if (d.command === 'play') video.play().catch(() => post('pause'));
+    if (d.command === 'pause') video.pause();
+    if (d.command === 'seek') video.currentTime = Number(d.value) || 0;
+    if (d.command === 'rate') video.playbackRate = Number(d.value) || 1;
+    if (d.command === 'volume') video.volume = Math.max(0, Math.min(1, Number(d.value)));
+    if (d.command === 'mute') video.muted = Boolean(d.value);
+    post('timeupdate');
+  });
+</script>
+</body>
+</html>

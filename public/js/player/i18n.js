@@ -1,0 +1,81 @@
+// Player interface strings. The "Language" setting picks one of these.
+export const LANGUAGES = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português' };
+
+const S = {
+  en: {
+    back: 'Back', servers: 'Servers', dedicated: 'Dedicated', external: 'External', settings: 'Settings',
+    quality: 'Quality', speed: 'Speed', normal: 'Normal', skipLength: 'Skip length', sleepTimer: 'Sleep timer', off: 'Off', on: 'On',
+    playback: 'Playback', subtitleAppearance: 'Subtitle appearance', looks: 'Looks', videoFit: 'Video fit', sound: 'Sound',
+    volumeBoost: 'Volume boost', controls: 'Controls', controlSize: 'Control size', controlsStay: 'Controls stay',
+    finishTime: 'Finish time', timeZone: 'Time zone', thisDevice: 'This device', language: 'Language',
+    swipeGestures: 'Swipe gestures', swipeDesc: 'In full screen, swipe across to seek and up or down for brightness and volume',
+    fullscreenOnRotate: 'Full screen on rotate', endsAt: 'Ends at', subtitles: 'Subtitles', nextEpisode: 'Next episode',
+    autoNext: 'Play next episode automatically', resume: 'Resume where I left off', autoFallback: 'Switch server if one fails', loop: 'Loop',
+    endOfEpisode: 'End of episode', min: 'min', standard: 'Standard', large: 'Large', small: 'Small', highContrast: 'High contrast', yellow: 'Yellow',
+    vivid: 'Vivid', warm: 'Warm', cool: 'Cool', cinema: 'Cinema', mono: 'Black & white', fit: 'Fit', fill: 'Fill', stretch: 'Stretch', original: 'Original',
+    night: 'Night mode', voice: 'Voice boost', qualityNote: 'The server decides the actual resolution.', qualityFixed: 'This server picks the quality itself.',
+    play: 'Play', pause: 'Pause', fullscreen: 'Full screen', mute: 'Mute', cast: 'Cast', pip: 'Picture in picture', lock: 'Lock orientation',
+    seconds: 's', volume: 'Volume', brightness: 'Brightness', resumedFrom: 'Resuming from',
+  },
+  es: {
+    back: 'Atrás', servers: 'Servidores', dedicated: 'Dedicado', external: 'Externo', settings: 'Ajustes',
+    quality: 'Calidad', speed: 'Velocidad', normal: 'Normal', skipLength: 'Salto', sleepTimer: 'Temporizador', off: 'No', on: 'Sí',
+    playback: 'Reproducción', subtitleAppearance: 'Estilo de subtítulos', looks: 'Imagen', videoFit: 'Ajuste de vídeo', sound: 'Sonido',
+    volumeBoost: 'Amplificar volumen', controls: 'Controles', controlSize: 'Tamaño de controles', controlsStay: 'Controles visibles',
+    finishTime: 'Hora de fin', timeZone: 'Zona horaria', thisDevice: 'Este dispositivo', language: 'Idioma',
+    swipeGestures: 'Gestos', swipeDesc: 'En pantalla completa, desliza a los lados para avanzar y arriba o abajo para brillo y volumen',
+    fullscreenOnRotate: 'Pantalla completa al girar', endsAt: 'Termina a las', subtitles: 'Subtítulos', nextEpisode: 'Siguiente episodio',
+    autoNext: 'Reproducir el siguiente episodio', resume: 'Continuar donde lo dejé', autoFallback: 'Cambiar de servidor si falla', loop: 'Repetir',
+    endOfEpisode: 'Final del episodio', standard: 'Estándar', large: 'Grande', small: 'Pequeño', highContrast: 'Alto contraste', yellow: 'Amarillo',
+    vivid: 'Vivo', warm: 'Cálido', cool: 'Frío', cinema: 'Cine', mono: 'Blanco y negro', fit: 'Ajustar', fill: 'Rellenar', stretch: 'Estirar', original: 'Original',
+    night: 'Modo nocturno', voice: 'Realzar voces', qualityNote: 'El servidor decide la resolución real.', qualityFixed: 'Este servidor elige la calidad.',
+    volume: 'Volumen', brightness: 'Brillo',
+  },
+  fr: {
+    back: 'Retour', servers: 'Serveurs', dedicated: 'Dédié', external: 'Externe', settings: 'Paramètres',
+    quality: 'Qualité', speed: 'Vitesse', normal: 'Normale', skipLength: 'Durée du saut', sleepTimer: 'Minuterie', off: 'Non', on: 'Oui',
+    playback: 'Lecture', subtitleAppearance: 'Style des sous-titres', looks: 'Rendu', videoFit: 'Cadrage', sound: 'Son',
+    volumeBoost: 'Amplification', controls: 'Commandes', controlSize: 'Taille des commandes', controlsStay: 'Commandes visibles',
+    finishTime: 'Heure de fin', timeZone: 'Fuseau horaire', thisDevice: 'Cet appareil', language: 'Langue',
+    swipeGestures: 'Gestes', swipeDesc: 'En plein écran, balayez sur les côtés pour avancer et vers le haut ou le bas pour la luminosité et le volume',
+    fullscreenOnRotate: 'Plein écran en rotation', endsAt: 'Fin à', subtitles: 'Sous-titres', nextEpisode: 'Épisode suivant',
+    autoNext: 'Lire l’épisode suivant', resume: 'Reprendre où j’en étais', autoFallback: 'Changer de serveur en cas d’erreur', loop: 'En boucle',
+    endOfEpisode: 'Fin de l’épisode', standard: 'Standard', large: 'Grand', small: 'Petit', highContrast: 'Contraste élevé', yellow: 'Jaune',
+    vivid: 'Vif', warm: 'Chaud', cool: 'Froid', cinema: 'Cinéma', mono: 'Noir et blanc', fit: 'Ajuster', fill: 'Remplir', stretch: 'Étirer', original: 'Original',
+    night: 'Mode nuit', voice: 'Voix renforcées', qualityNote: 'Le serveur choisit la résolution réelle.', qualityFixed: 'Ce serveur choisit la qualité.',
+    volume: 'Volume', brightness: 'Luminosité',
+  },
+  de: {
+    back: 'Zurück', servers: 'Server', dedicated: 'Dediziert', external: 'Extern', settings: 'Einstellungen',
+    quality: 'Qualität', speed: 'Tempo', normal: 'Normal', skipLength: 'Sprungweite', sleepTimer: 'Schlaftimer', off: 'Aus', on: 'An',
+    playback: 'Wiedergabe', subtitleAppearance: 'Untertitelstil', looks: 'Bild', videoFit: 'Bildanpassung', sound: 'Ton',
+    volumeBoost: 'Lautstärke-Boost', controls: 'Steuerung', controlSize: 'Größe der Steuerung', controlsStay: 'Steuerung sichtbar',
+    finishTime: 'Endzeit', timeZone: 'Zeitzone', thisDevice: 'Dieses Gerät', language: 'Sprache',
+    swipeGestures: 'Wischgesten', swipeDesc: 'Im Vollbild seitlich wischen zum Spulen, hoch oder runter für Helligkeit und Lautstärke',
+    fullscreenOnRotate: 'Vollbild beim Drehen', endsAt: 'Endet um', subtitles: 'Untertitel', nextEpisode: 'Nächste Folge',
+    autoNext: 'Nächste Folge automatisch abspielen', resume: 'Dort weitermachen, wo ich war', autoFallback: 'Bei Fehler Server wechseln', loop: 'Wiederholen',
+    endOfEpisode: 'Ende der Folge', standard: 'Standard', large: 'Groß', small: 'Klein', highContrast: 'Hoher Kontrast', yellow: 'Gelb',
+    vivid: 'Lebendig', warm: 'Warm', cool: 'Kühl', cinema: 'Kino', mono: 'Schwarzweiß', fit: 'Einpassen', fill: 'Füllen', stretch: 'Strecken', original: 'Original',
+    night: 'Nachtmodus', voice: 'Sprache betonen', qualityNote: 'Der Server bestimmt die tatsächliche Auflösung.', qualityFixed: 'Dieser Server wählt die Qualität selbst.',
+    volume: 'Lautstärke', brightness: 'Helligkeit',
+  },
+  pt: {
+    back: 'Voltar', servers: 'Servidores', dedicated: 'Dedicado', external: 'Externo', settings: 'Configurações',
+    quality: 'Qualidade', speed: 'Velocidade', normal: 'Normal', skipLength: 'Salto', sleepTimer: 'Temporizador', off: 'Não', on: 'Sim',
+    playback: 'Reprodução', subtitleAppearance: 'Estilo das legendas', looks: 'Imagem', videoFit: 'Ajuste do vídeo', sound: 'Som',
+    volumeBoost: 'Amplificar volume', controls: 'Controles', controlSize: 'Tamanho dos controles', controlsStay: 'Controles visíveis',
+    finishTime: 'Hora de término', timeZone: 'Fuso horário', thisDevice: 'Este dispositivo', language: 'Idioma',
+    swipeGestures: 'Gestos', swipeDesc: 'Em tela cheia, deslize para os lados para avançar e para cima ou para baixo para brilho e volume',
+    fullscreenOnRotate: 'Tela cheia ao girar', endsAt: 'Termina às', subtitles: 'Legendas', nextEpisode: 'Próximo episódio',
+    autoNext: 'Reproduzir o próximo episódio', resume: 'Continuar de onde parei', autoFallback: 'Trocar de servidor se falhar', loop: 'Repetir',
+    endOfEpisode: 'Fim do episódio', standard: 'Padrão', large: 'Grande', small: 'Pequeno', highContrast: 'Alto contraste', yellow: 'Amarelo',
+    vivid: 'Vívido', warm: 'Quente', cool: 'Frio', cinema: 'Cinema', mono: 'Preto e branco', fit: 'Ajustar', fill: 'Preencher', stretch: 'Esticar', original: 'Original',
+    night: 'Modo noturno', voice: 'Realçar vozes', qualityNote: 'O servidor decide a resolução real.', qualityFixed: 'Este servidor escolhe a qualidade.',
+    volume: 'Volume', brightness: 'Brilho',
+  },
+};
+
+export function translator(lang) {
+  const dict = S[lang] || S.en;
+  return (key) => dict[key] ?? S.en[key] ?? key;
+}

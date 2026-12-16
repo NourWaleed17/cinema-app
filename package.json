@@ -1,0 +1,21 @@
+{
+  "name": "reelhouse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted personal streaming catalog and player with pluggable media providers.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "hls.js": "^1.7.5"
+  }
+}
