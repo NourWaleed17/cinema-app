@@ -1,0 +1,23 @@
+{
+  "providers": [
+    {
+      "name": "flicx",
+      "type": "http",
+      "enabled": true,
+      "baseUrl": "https://fli.cx",
+      "endpoints": {
+        "sources": "/api/sources/{id}",
+        "subtitles": "/api/subtitles/{id}"
+      },
+      "idField": "imdbId",
+      "player": "video",
+      "notes": "fli.cx serves plain JSON keyed by IMDb id. Relative src values must be resolved against baseUrl."
+    },
+    {
+      "name": "sample",
+      "type": "sample",
+      "enabled": false,
+      "notes": "Demo provider. Disable once real sources are configured."
+    }
+  ]
+}
