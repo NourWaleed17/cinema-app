@@ -1,17 +1,19 @@
 {
+  "_comment": "TEMPLATE ONLY: not read by the deployed app. Real values (including baseUrl) go in the PROVIDERS_CONFIG_PRODUCTION environment variable on Vercel; never commit them here.",
   "providers": [
     {
       "name": "flicx",
       "type": "http",
       "enabled": true,
-      "baseUrl": "https://fli.cx",
+      "_comment_baseUrl": "Left empty on purpose. Set the real base URL in the env var value.",
+      "baseUrl": "",
       "endpoints": {
         "sources": "/api/sources/{id}",
         "subtitles": "/api/subtitles/{id}"
       },
       "idField": "imdbId",
       "player": "video",
-      "notes": "fli.cx serves plain JSON keyed by IMDb id. Relative src values must be resolved against baseUrl."
+      "notes": "Serves plain JSON keyed by IMDb id. Relative src values must be resolved against baseUrl."
     },
     {
       "name": "sample",

@@ -97,6 +97,14 @@ rewrite rule as `vercel.json`. `vercel dev` also works if you have the Vercel CL
    is accepted.
 5. Redeploy. Environment variables apply to new deployments only.
 
+**Config files in the repo are templates only.** `providers.config.example.json`
+and `reelhouse/flicx.config.json` are never read by the deployed app (the
+example is only the fallback when no variable is set), and their URL fields are
+left empty on purpose. The production deployment reads its real configuration,
+base URLs included, from the `PROVIDERS_CONFIG_PRODUCTION` environment variable
+in Vercel. To change what production serves, edit that variable and redeploy;
+don't put real values in a committed file.
+
 Config lookup order: `PROVIDERS_CONFIG_<VERCEL_ENV>` → `PROVIDERS_CONFIG` →
 `PROVIDERS_CONFIG_FILE` (a path) → `./providers.config.json` →
 `./providers.config.example.json`. Vercel limits all environment variables
