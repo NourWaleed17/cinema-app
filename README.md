@@ -120,6 +120,7 @@ together to 64 KB, which is plenty for a config file.
 | `capabilities` | `["catalog"]`, `["sources"]` or both |
 | `baseUrl` | Your endpoint |
 | `authHeader` | `{ "name": "Authorization", "value": "Bearer …" }`; `http` providers send it on server-side API calls |
+| `headers` | Optional object of extra request headers for `http` providers, e.g. `{ "Accept-Language": "en" }`. Merged into server-side API calls; `authHeader` wins on a name clash. Absent = unchanged behavior |
 | `subs` | Subtitle languages offered: `[{ "lang": "en", "label": "English", "url": "…vtt" }]` |
 
 ### `template`: servers from URL templates (the usual choice)

@@ -6,6 +6,7 @@ Configured entirely in providers.config:
       "name": "My Library", "type": "http",
       "baseUrl": "https://media.example.lan/api",
       "authHeader": {"name": "Authorization", "value": "Bearer ..."},
+      "headers": {"X-Example": "value"},              # optional extra request headers
       "endpoints": {"titles": "/titles", ...}        # optional overrides
     }
 
@@ -42,6 +43,10 @@ class HttpProvider(MediaProvider):
 
     def headers(self) -> dict:
         h = {"Accept": "application/json"}
+        extra = self.config.get("headers") or {}
+        if not isinstance(extra, dict):
+            raise ValueError(f'Provider "{self.name}": "headers" must be an object')
+        h.update({str(k): str(v) for k, v in extra.items() if v is not None})
         auth = self.config.get("authHeader") or {}
         if auth.get("name") and auth.get("value"):
             h[auth["name"]] = auth["value"]

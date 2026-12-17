@@ -218,3 +218,15 @@ def test_vercel_json_rewrites():
     assert cfg["outputDirectory"] == "public"
     assert cfg["rewrites"][0] == {"source": "/api/:path*", "destination": "/api/index"}
     assert cfg["rewrites"][1]["destination"] == "/index.html"
+
+
+def test_http_provider_optional_headers():
+    from reelhouse.providers import HttpProvider
+    base = {"name": "h", "type": "http", "baseUrl": "https://media.example.test"}
+    assert HttpProvider(base).headers() == {"Accept": "application/json"}
+    p = HttpProvider({**base, "headers": {"X-Client": "reelhouse", "Accept-Language": "en"},
+                      "authHeader": {"name": "X-Client", "value": "token"}})
+    h = p.headers()
+    assert h["Accept-Language"] == "en" and h["X-Client"] == "token"
+    with pytest.raises(ValueError):
+        HttpProvider({**base, "headers": ["nope"]}).headers()
