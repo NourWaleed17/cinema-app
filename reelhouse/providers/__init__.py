@@ -2,8 +2,7 @@ from .base import MediaProvider, fill_template
 from .http import HttpProvider
 from .sample import SampleProvider
 from .template import TemplateProvider
-from . import flicx
-register(flicx)
+
 #: Provider classes by the "type" used in providers.config.
 PROVIDER_TYPES: dict[str, type[MediaProvider]] = {
     "sample": SampleProvider,
