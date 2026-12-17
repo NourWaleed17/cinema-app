@@ -108,3 +108,14 @@ if __name__ == "__main__":
     print(f"subtitle tracks: {len(result['subtitles'])}")
     for s in result["live"][:5]:
         print(f"  {s['name']:<12} {str(s['quality']):<7} {s['url'][:70]}")
+
+def _fetch(url: str) -> str:
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                      "AppleWebKit/537.36 (KHTML, like Gecko) "
+                      "Chrome/131.0.0.0 Safari/537.36",
+        "Referer": "https://fli.cx/",
+        "Origin": "https://fli.cx",
+    })
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read().decode()
